@@ -439,7 +439,7 @@ const LESSONS = [
 
   /* ===================== DAY 7 ===================== */
   {
-    id: 7, emoji: "📦", time: "35 min",
+    id: 7, emoji: "📦", time: "50 min",
     title: L("Variables & User Input", "ভেরিয়েবল আর ইউজার ইনপুট"),
     intro: L(
       "A <b>variable</b> is a labelled box that stores a value. You create it with <code>name=value</code> (<b>no spaces</b> around =) and use it with <code>$name</code>.",
@@ -465,6 +465,11 @@ const LESSONS = [
       ["read -p \"Q? \" ans", "Ask with a question", "প্রশ্নসহ জিজ্ঞেস করো"],
       ["$((5 + 3))", "Do math", "অঙ্ক করো"],
       ["today=$(date +%A)", "Store a command's output", "কমান্ডের আউটপুট রাখো"],
+      ["declare -i n=5", "Integer variable (does math itself)", "পূর্ণসংখ্যা ভেরিয়েবল (নিজেই অঙ্ক করে)"],
+      ["readonly PI=3.14", "Constant — can't be changed", "ধ্রুবক — বদলানো যায় না"],
+      ["list=(a b c)", "Array — a list of values", "অ্যারে — মানের তালিকা"],
+      ["declare -A map", "Associative array (key → value)", "অ্যাসোসিয়েটিভ অ্যারে (কী → মান)"],
+      ["export city", "Share a variable with child programs", "ভেরিয়েবল চাইল্ড প্রোগ্রামের সাথে শেয়ার করো"],
     ],
     examples: [
       {
@@ -500,6 +505,42 @@ const LESSONS = [
           "<code>date +FORMAT</code> শুধু তুমি যে অংশগুলো চাও সেগুলো দেখায়। প্রতিটি <code>%</code> অক্ষর একটা অংশ। কোটের ভেতরে নিজের লেখার সাথে মেশাতে পারো, যেমন <code>\"+%A, %d %B %Y\"</code>। ফাইলের নামে <code>%F</code> সবচেয়ে ভালো, কারণ এটা তারিখ অনুযায়ী সাজানো থাকে।"
         ),
       },
+      {
+        title: L("Variable types: text, integer, constant", "ভেরিয়েবলের ধরন: লেখা, পূর্ণসংখ্যা, ধ্রুবক"),
+        code: `age=15                # text (string) — the default\necho $age+1\ndeclare -i count=10   # integer\ncount=count+5\necho $count\nreadonly PI=3.14      # constant\nPI=3.15`,
+        output: `15+1\n15\nbash: PI: readonly variable`,
+        explain: L(
+          "Bash has no real types: every variable is <b>text</b> unless you say otherwise. So <code>$age+1</code> just glues “+1” on. <code>declare -i</code> makes an <b>integer</b> variable that does math by itself. <code>readonly</code> makes a <b>constant</b> — trying to change it gives an error. (Usually you'll just use <code>$(( ))</code> for math.)",
+          "ব্যাশে আসল কোনো টাইপ নেই: আলাদা করে না বললে প্রতিটি ভেরিয়েবলই <b>লেখা (টেক্সট)</b>। তাই <code>$age+1</code> শুধু “+1” জুড়ে দেয়। <code>declare -i</code> একটা <b>পূর্ণসংখ্যা</b> ভেরিয়েবল বানায় যা নিজেই অঙ্ক করে। <code>readonly</code> একটা <b>ধ্রুবক</b> বানায় — বদলাতে গেলে এরর দেয়। (সাধারণত অঙ্কের জন্য <code>$(( ))</code>-ই ব্যবহার করবে।)"
+        ),
+      },
+      {
+        title: L("Arrays: many values in one variable", "অ্যারে: এক ভেরিয়েবলে অনেক মান"),
+        code: `fruits=("mango" "banana" "jackfruit")\necho \${fruits[0]}      # first item\necho \${fruits[@]}      # all items\necho \${#fruits[@]}     # how many\nfruits+=("lychee")     # add one\necho \${#fruits[@]}`,
+        output: `mango\nmango banana jackfruit\n3\n4`,
+        explain: L(
+          "An <b>array</b> is a row of boxes under one name. Counting starts at <b>0</b>, so <code>[0]</code> is the first item. <code>[@]</code> means “all”, and a <code>#</code> in front counts them. Always use the curly braces: <code>\${fruits[0]}</code>.",
+          "<b>অ্যারে</b> হলো এক নামের নিচে সারি করা অনেকগুলো বাক্স। গোনা শুরু হয় <b>০</b> থেকে, তাই <code>[0]</code> হলো প্রথম আইটেম। <code>[@]</code> মানে “সবগুলো”, আর সামনে <code>#</code> দিলে সংখ্যা গোনে। সবসময় কার্লি ব্রেস দাও: <code>\${fruits[0]}</code>।"
+        ),
+      },
+      {
+        title: L("Associative arrays: key → value", "অ্যাসোসিয়েটিভ অ্যারে: কী → মান"),
+        code: `declare -A capital\ncapital[Bangladesh]="Dhaka"\ncapital[Japan]="Tokyo"\necho \${capital[Japan]}`,
+        output: `Tokyo`,
+        explain: L(
+          "Like a dictionary: you look things up by a <b>name</b> (key) instead of a number. You must create it with <code>declare -A</code> first. Needs Bash 4 or newer — the old Bash 3 on macOS doesn't have it.",
+          "অভিধানের মতো: সংখ্যার বদলে একটা <b>নাম</b> (কী) দিয়ে মান খোঁজো। আগে <code>declare -A</code> দিয়ে বানাতেই হবে। ব্যাশ ৪ বা নতুন লাগবে — ম্যাকের পুরনো ব্যাশ ৩-এ এটা নেই।"
+        ),
+      },
+      {
+        title: L("Environment variables", "এনভায়রনমেন্ট ভেরিয়েবল"),
+        code: `echo $HOME\necho $USER\necho $PWD\ncity="Dhaka"\nexport city\nbash -c 'echo "Child sees: $city"'`,
+        output: `/home/rahim\nrahim\n/home/rahim/practice\nChild sees: Dhaka`,
+        explain: L(
+          "Bash already has some variables ready for you, written in CAPITALS: <code>$HOME</code> (your home folder), <code>$USER</code> (your name), <code>$PWD</code> (where you are). <code>export</code> turns your own variable into an <b>environment variable</b>, so programs and scripts you start can see it too.",
+          "ব্যাশে কিছু ভেরিয়েবল আগে থেকেই তৈরি থাকে, বড় হাতের অক্ষরে লেখা: <code>$HOME</code> (তোমার হোম ফোল্ডার), <code>$USER</code> (তোমার নাম), <code>$PWD</code> (তুমি কোথায় আছ)। <code>export</code> তোমার নিজের ভেরিয়েবলকে <b>এনভায়রনমেন্ট ভেরিয়েবল</b> বানায়, যাতে তুমি যে প্রোগ্রাম বা স্ক্রিপ্ট চালাও সেগুলোও এটা দেখতে পায়।"
+        ),
+      },
     ],
     tip: L("<code>name = \"Rahim\"</code> ❌ (spaces = error). <code>name=\"Rahim\"</code> ✅. This is the #1 beginner mistake!", "<code>name = \"Rahim\"</code> ❌ (স্পেস = এরর)। <code>name=\"Rahim\"</code> ✅। নতুনদের সবচেয়ে বেশি হওয়া ভুল এটাই!"),
     tasks: [
@@ -512,6 +553,8 @@ const LESSONS = [
         why: L("No spaces, no $ when setting.", "সেট করার সময় স্পেস নয়, $ নয়।") },
       { q: L("echo 'Hi $x' prints…", "echo 'Hi $x' দেখায়…"), options: ["Hi 5", "Hi $x", L("Error", "এরর")], answer: 1,
         why: L("Single quotes don't replace variables.", "সিঙ্গেল কোট ভেরিয়েবল বদলায় না।") },
+      { q: L("fruits=(apple mango kiwi) — what does echo ${fruits[1]} print?", "fruits=(apple mango kiwi) — echo ${fruits[1]} কী দেখায়?"), options: ["apple", "mango", "kiwi"], answer: 1,
+        why: L("Arrays start counting at 0, so [1] is the second item.", "অ্যারে ০ থেকে গোনে, তাই [1] হলো দ্বিতীয় আইটেম।") },
     ],
   },
 

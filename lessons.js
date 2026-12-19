@@ -917,4 +917,164 @@ const LESSONS = [
         why: L("Without -i, sed never touches the file. Use -i (or > newfile) to save.", "-i ছাড়া sed ফাইলে হাত দেয় না। সেভ করতে -i (বা > newfile) ব্যবহার করো।") },
     ],
   },
+
+  /* ===================== DAY 12 (BONUS) ===================== */
+  {
+    id: 12, emoji: "📊", time: "50 min", bonus: true,
+    title: L("awk — Work with Columns", "awk — কলাম নিয়ে কাজ"),
+    intro: L(
+      "<b>awk</b> reads text line by line, just like sed — but it also <b>cuts every line into columns</b> (called <b>fields</b>). The first word is <code>$1</code>, the second is <code>$2</code>, and so on. So you can pick columns, filter rows, and even add up numbers, like a tiny spreadsheet in your terminal.",
+      "<b>awk</b> sed এর মতোই লাইন ধরে ধরে লেখা পড়ে — তবে এটা <b>প্রতিটি লাইনকে কলামে কেটে নেয়</b> (এদের বলে <b>ফিল্ড</b>)। প্রথম শব্দ <code>$1</code>, দ্বিতীয়টা <code>$2</code>, এভাবে চলে। তাই তুমি কলাম বেছে নিতে, সারি ফিল্টার করতে, এমনকি সংখ্যা যোগ করতেও পারো — যেন টার্মিনালের ভেতরে একটা ছোট্ট স্প্রেডশিট।"
+    ),
+    analogy: {
+      emoji: "📝",
+      ...L("Think of a teacher with the class result sheet. For each row, the teacher checks the marks column and reads out the name if it's above 80. At the end, the teacher adds everything up and announces the class average. That's exactly what awk does: <b>check a condition, act on the row, and sum up at the END</b>.",
+        "রেজাল্ট শিট হাতে একজন শিক্ষকের কথা ভাবো। প্রতিটি সারিতে তিনি নম্বরের কলাম দেখেন; ৮০-র বেশি হলে নামটা পড়ে শোনান। শেষে সব যোগ করে ক্লাসের গড় ঘোষণা করেন। awk ঠিক এটাই করে: <b>শর্ত দেখে, সারির উপর কাজ করে, আর শেষে (END) হিসাব মেলায়</b>।"),
+    },
+    setup: L(
+      "<b>grep, sed or awk?</b> <b>grep</b> finds lines, <b>sed</b> changes lines, <b>awk</b> works with <b>columns</b> and numbers. Every example here uses standard awk, so it works the same on Linux, Git Bash, WSL and macOS.",
+      "<b>grep, sed না awk?</b> <b>grep</b> লাইন খোঁজে, <b>sed</b> লাইন বদলায়, <b>awk</b> কাজ করে <b>কলাম</b> আর সংখ্যা নিয়ে। এখানের সব উদাহরণ সাধারণ awk দিয়ে লেখা, তাই লিনাক্স, Git Bash, WSL আর ম্যাকে একইভাবে চলবে।"
+    ),
+    diagram: `<div class="sed-anatomy">
+      <div class="part"><div class="tok" style="--c:#0f172a">awk</div><small>the tool<span class="t-bn">টুল</span></small></div>
+      <div class="part"><div class="tok q">'</div></div>
+      <div class="part"><div class="tok" style="--c:#f59e0b">$3 &gt; 80</div><small>which rows (pattern)<span class="t-bn">কোন সারি (শর্ত)</span></small></div>
+      <div class="part"><div class="tok" style="--c:#6366f1">{ print $1 }</div><small>what to do (action)<span class="t-bn">কী করবে (কাজ)</span></small></div>
+      <div class="part"><div class="tok q">'</div></div>
+      <div class="part"><div class="tok" style="--c:#0ea5e9">marks.txt</div><small>input file<span class="t-bn">ইনপুট ফাইল</span></small></div>
+    </div>
+    <div class="awk-flow">
+      <div class="awk-table">
+        <div class="sed-head">📄 marks.txt</div>
+        <table>
+          <tr><th>$1</th><th>$2</th><th>$3</th></tr>
+          <tr class="hit" style="--d:0s"><td class="pick">Rahim</td><td>Math</td><td class="test">85 ✔</td></tr>
+          <tr style="--d:.3s"><td>Karim</td><td>Science</td><td class="test">72 ✘</td></tr>
+          <tr class="hit" style="--d:.6s"><td class="pick">Sadia</td><td>Math</td><td class="test">91 ✔</td></tr>
+          <tr style="--d:.9s"><td>Nusrat</td><td>English</td><td class="test">64 ✘</td></tr>
+        </table>
+        <div class="awk-legend"><span><b>$0</b> = whole line · পুরো লাইন</span><span><b>NR</b> = line number · লাইন নম্বর</span><span><b>NF</b> = number of fields · কলাম সংখ্যা</span></div>
+      </div>
+      <div class="sed-machine"><div class="gear">⚙️</div><b>awk</b><code>$3 &gt; 80</code><small>is it true?<span class="t-bn">শর্ত সত্যি?</span></small></div>
+      <div class="sed-col"><div class="sed-head">🖥️ output</div>
+        <div class="ln out" style="--d:1.2s">Rahim</div>
+        <div class="ln out" style="--d:1.6s">Sadia</div></div>
+    </div>`,
+    caption: L("awk splits each line into $1, $2, $3… If the pattern is true for a row, the action runs on it.", "awk প্রতিটি লাইনকে $1, $2, $3… তে ভাগ করে। কোনো সারিতে শর্ত সত্যি হলে সেই সারিতে কাজটা চলে।"),
+    commands: [
+      ["awk '{print $1}' file", "Print the 1st column", "১ম কলাম দেখাও"],
+      ["awk '{print $1, $3}' file", "Print columns 1 and 3", "১ আর ৩ নম্বর কলাম দেখাও"],
+      ["awk '{print $NF}' file", "Print the last column", "শেষ কলাম দেখাও"],
+      ["awk '$3 > 80' file", "Show rows where column 3 > 80", "যেসব সারিতে ৩য় কলাম > ৮০"],
+      ["awk '$2 == \"Math\"' file", "Show rows where column 2 is Math", "যেসব সারিতে ২য় কলাম Math"],
+      ["awk '/word/' file", "Show lines containing a word", "যে লাইনে শব্দটা আছে"],
+      ["awk -F, '{print $2}' file.csv", "Use comma as the separator", "কমাকে সেপারেটর হিসেবে নাও"],
+      ["NR · NF · $0", "Line number · column count · whole line", "লাইন নম্বর · কলাম সংখ্যা · পুরো লাইন"],
+      ["BEGIN { } · END { }", "Run before the first line · after the last", "প্রথম লাইনের আগে · শেষ লাইনের পরে চালাও"],
+      ["awk '{s += $3} END {print s}'", "Add up a column", "একটা কলামের যোগফল"],
+    ],
+    examples: [
+      {
+        title: L("Make a practice file", "অনুশীলনের ফাইল বানাও"),
+        code: `printf "Rahim Math 85\\nKarim Science 72\\nSadia Math 91\\nNusrat English 64\\n" > marks.txt\ncat marks.txt`,
+        output: `Rahim Math 85\nKarim Science 72\nSadia Math 91\nNusrat English 64`,
+        explain: L(
+          "A small result sheet: <b>name</b>, <b>subject</b>, <b>marks</b>. Spaces separate the columns, so awk sees 3 fields on every line.",
+          "একটা ছোট রেজাল্ট শিট: <b>নাম</b>, <b>বিষয়</b>, <b>নম্বর</b>। স্পেস দিয়ে কলাম আলাদা, তাই awk প্রতি লাইনে ৩টা ফিল্ড দেখে।"
+        ),
+      },
+      {
+        title: L("Pick columns", "কলাম বেছে নাও"),
+        code: `awk '{print $1}' marks.txt\nawk '{print $1, $3}' marks.txt`,
+        output: `Rahim\nKarim\nSadia\nNusrat\nRahim 85\nKarim 72\nSadia 91\nNusrat 64`,
+        explain: L(
+          "<code>$1</code> is the first column, <code>$3</code> the third. A comma between them prints a space.",
+          "<code>$1</code> হলো প্রথম কলাম, <code>$3</code> তৃতীয়। মাঝে কমা দিলে একটা স্পেস বসে।"
+        ),
+      },
+      {
+        title: L("Filter rows with a condition", "শর্ত দিয়ে সারি বাছাই করো"),
+        code: `awk '$3 > 80' marks.txt\nawk '$2 == "Math" {print $1}' marks.txt`,
+        output: `Rahim Math 85\nSadia Math 91\nRahim\nSadia`,
+        explain: L(
+          "A pattern with no action prints the whole line. Add <code>{ }</code> to choose what to print. Use <code>==</code> to compare (one <code>=</code> would set a value).",
+          "কাজ ছাড়া শুধু শর্ত দিলে পুরো লাইন দেখায়। কী দেখাবে বাছতে <code>{ }</code> যোগ করো। তুলনা করতে <code>==</code> লেখো (একটা <code>=</code> মান বসিয়ে দেয়)।"
+        ),
+      },
+      {
+        title: L("Line numbers and field counts", "লাইন নম্বর আর কলাম সংখ্যা"),
+        code: `awk '{print NR ": " $1 " has " NF " fields"}' marks.txt`,
+        output: `1: Rahim has 3 fields\n2: Karim has 3 fields\n3: Sadia has 3 fields\n4: Nusrat has 3 fields`,
+        explain: L(
+          "<code>NR</code> is the current line number and <code>NF</code> is how many fields the line has. Text in quotes is printed as-is, and things written side by side are joined together.",
+          "<code>NR</code> হলো বর্তমান লাইন নম্বর আর <code>NF</code> হলো লাইনে কয়টা ফিল্ড। কোটের ভেতরের লেখা হুবহু ছাপা হয়, আর পাশাপাশি লেখা জিনিসগুলো জোড়া লেগে যায়।"
+        ),
+      },
+      {
+        title: L("Total and average with END", "END দিয়ে যোগফল আর গড়"),
+        code: `awk '{sum += $3} END {print "Total:", sum, "Average:", sum/NR}' marks.txt`,
+        output: `Total: 312 Average: 78`,
+        explain: L(
+          "The first block runs for <b>every</b> line and keeps adding marks into <code>sum</code>. <code>END</code> runs <b>once</b>, after the last line — by then <code>NR</code> is 4, the number of students.",
+          "প্রথম ব্লকটা <b>প্রতিটি</b> লাইনে চলে আর <code>sum</code> এ নম্বর যোগ করতে থাকে। <code>END</code> চলে <b>একবার</b>, শেষ লাইনের পরে — তখন <code>NR</code> হলো ৪, মানে মোট ছাত্রছাত্রী।"
+        ),
+      },
+      {
+        title: L("A neat report with BEGIN and printf", "BEGIN আর printf দিয়ে সুন্দর রিপোর্ট"),
+        code: `awk 'BEGIN {print "Name    Marks"} {printf "%-7s %5d\\n", $1, $3}' marks.txt`,
+        output: `Name    Marks\nRahim      85\nKarim      72\nSadia      91\nNusrat     64`,
+        explain: L(
+          "<code>BEGIN</code> runs <b>before</b> the first line — perfect for a header. <code>printf</code> lines things up: <code>%-7s</code> is text in 7 spaces (left side), <code>%5d</code> is a number in 5 spaces (right side), and <code>\\n</code> starts a new line.",
+          "<code>BEGIN</code> চলে প্রথম লাইনের <b>আগে</b> — হেডারের জন্য দারুণ। <code>printf</code> সারি সমান করে সাজায়: <code>%-7s</code> মানে ৭ ঘরে লেখা (বাম দিকে), <code>%5d</code> মানে ৫ ঘরে সংখ্যা (ডান দিকে), আর <code>\\n</code> নতুন লাইন শুরু করে।"
+        ),
+      },
+      {
+        title: L("CSV files: change the separator", "CSV ফাইল: সেপারেটর বদলাও"),
+        code: `printf "name,city\\nRahim,Dhaka\\nKarim,Sylhet\\nSadia,Feni\\n" > people.csv\nawk -F, 'NR > 1 {print $1 " lives in " $2}' people.csv`,
+        output: `Rahim lives in Dhaka\nKarim lives in Sylhet\nSadia lives in Feni`,
+        explain: L(
+          "<code>-F,</code> tells awk the columns are separated by <b>commas</b>. <code>NR &gt; 1</code> skips line 1, the header row.",
+          "<code>-F,</code> awk কে বলে কলামগুলো <b>কমা</b> দিয়ে আলাদা। <code>NR &gt; 1</code> প্রথম লাইন, মানে হেডারটা বাদ দেয়।"
+        ),
+      },
+      {
+        title: L("Count per group with an array", "অ্যারে দিয়ে গ্রুপ ধরে গোনো"),
+        code: `awk '{count[$2]++} END {for (s in count) print s, count[s]}' marks.txt | sort`,
+        output: `English 1\nMath 2\nScience 1`,
+        explain: L(
+          "Remember associative arrays from Day 7? awk has them built in. <code>count[$2]++</code> adds 1 to the box named after the subject. At the <code>END</code> a loop prints every box. <code>sort</code> puts them in A→Z order.",
+          "দিন ৭-এর অ্যাসোসিয়েটিভ অ্যারে মনে আছে? awk এ এগুলো আগে থেকেই আছে। <code>count[$2]++</code> বিষয়ের নামের বাক্সে ১ যোগ করে। <code>END</code> এ একটা লুপ সব বাক্স দেখায়। <code>sort</code> এগুলোকে A→Z সাজায়।"
+        ),
+      },
+      {
+        title: L("awk in a pipe", "পাইপের ভেতরে awk"),
+        code: `date +%F | awk -F- '{print $3 "/" $2 "/" $1}'\necho "a b c d e" | awk '{print $NF}'`,
+        output: `19/12/2026\ne`,
+        explain: L(
+          "awk can read from a pipe too. Splitting the date on <code>-</code> turns 2026-12-19 into the Bangladeshi day/month/year style. <code>$NF</code> means “the field number NF” — always the <b>last</b> column.",
+          "awk পাইপ থেকেও পড়তে পারে। তারিখকে <code>-</code> দিয়ে ভাগ করলে 2026-12-19 হয়ে যায় বাংলাদেশি দিন/মাস/বছর ধরনে। <code>$NF</code> মানে “NF নম্বর ফিল্ড” — সবসময় <b>শেষ</b> কলাম।"
+        ),
+      },
+    ],
+    tip: L(
+      "<b>Always use single quotes</b> around an awk program: <code>awk '{print $1}'</code> ✅. With double quotes, Bash replaces <code>$1</code> with its own variable <b>before</b> awk even sees it (remember Day 7?) — <code>awk \"{print $1}\"</code> ❌.",
+      "awk প্রোগ্রামের চারপাশে <b>সবসময় সিঙ্গেল কোট</b> দাও: <code>awk '{print $1}'</code> ✅। ডাবল কোট দিলে awk দেখার <b>আগেই</b> ব্যাশ <code>$1</code> কে নিজের ভেরিয়েবল দিয়ে বদলে দেয় (দিন ৭ মনে আছে?) — <code>awk \"{print $1}\"</code> ❌।"
+    ),
+    tasks: [
+      L("Print only the subjects (column 2) from <code>marks.txt</code>", "<code>marks.txt</code> থেকে শুধু বিষয়গুলো (২য় কলাম) দেখাও"),
+      L("Show the names of students who got <b>less than 70</b>", "যারা <b>৭০-এর কম</b> পেয়েছে তাদের নাম দেখাও"),
+      L("Find the <b>highest</b> mark: keep the biggest <code>$3</code> in a variable and print it in <code>END</code>", "<b>সর্বোচ্চ</b> নম্বর বের করো: সবচেয়ে বড় <code>$3</code> একটা ভেরিয়েবলে রেখে <code>END</code> এ দেখাও"),
+      L("From <code>people.csv</code>, print just the cities, without the header", "<code>people.csv</code> থেকে হেডার বাদ দিয়ে শুধু শহরগুলো দেখাও"),
+    ],
+    quiz: [
+      { q: L("In the line “Sadia Math 91”, what is $2?", "“Sadia Math 91” লাইনে $2 কী?"), options: ["Sadia", "Math", "91"], answer: 1,
+        why: L("$1 is Sadia, $2 is Math, $3 is 91.", "$1 হলো Sadia, $2 হলো Math, $3 হলো 91।") },
+      { q: L("When does the END block run?", "END ব্লক কখন চলে?"),
+        options: [L("Before the first line", "প্রথম লাইনের আগে"), L("On every line", "প্রতিটি লাইনে"), L("Once, after the last line", "একবার, শেষ লাইনের পরে")], answer: 2,
+        why: L("BEGIN runs before, the main block on every line, END once at the very end.", "BEGIN চলে আগে, মূল ব্লক প্রতিটি লাইনে, আর END একবার একদম শেষে।") },
+      { q: L("Your file uses commas: Rahim,Dhaka. How do you print the city?", "ফাইলে কমা আছে: Rahim,Dhaka। শহরটা কীভাবে দেখাবে?"),
+        options: ["awk '{print $2}' f", "awk -F, '{print $2}' f", "awk -F, '{print $1}' f"], answer: 1,
+        why: L("-F, makes the comma the separator, so the city is field 2.", "-F, কমাকে সেপারেটর বানায়, তাই শহর হলো ২ নম্বর ফিল্ড।") },
+    ],
+  },
 ];

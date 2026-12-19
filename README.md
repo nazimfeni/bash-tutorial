@@ -37,6 +37,7 @@ Tick a box when you finish a day (edit this file in your fork), or use the **Mar
 - [ ] **Day 9 · দিন ৯** 🔁 Loops — লুপ (`for`, `while`)
 - [ ] **Day 10 · দিন ১০** 🏆 Functions & Final Project — ফাংশন আর শেষ প্রজেক্ট (a to-do app · টুডু অ্যাপ)
 - [ ] **⭐ Bonus · Day 11 · দিন ১১** ✂️ sed — the Stream Editor — sed: লিনাক্সের স্ট্রিম এডিটর (`s/old/new/g`, `-n 'p'`, `d`, `-i.bak`)
+- [ ] **⭐ Bonus · Day 12 · দিন ১২** 📊 awk — Work with Columns — awk: কলাম নিয়ে কাজ (`$1`, `$3 > 80`, `-F,`, `END`)
 
 ## 🛠️ What you need · কী লাগবে
 

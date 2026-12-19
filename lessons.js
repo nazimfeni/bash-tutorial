@@ -547,6 +547,7 @@ const LESSONS = [
       L("Store your name and city in variables and print a sentence", "তোমার নাম আর শহর ভেরিয়েবলে রেখে একটা বাক্য প্রিন্ট করো"),
       L("Use <code>read</code> to ask for two numbers and print their sum", "<code>read</code> দিয়ে দুইটা সংখ্যা নিয়ে যোগফল দেখাও"),
       L("Print “There are N files here” using <code>$(ls | wc -l)</code>", "<code>$(ls | wc -l)</code> দিয়ে “এখানে N টা ফাইল আছে” দেখাও"),
+      L("Make an array of 3 friends' names, print the second one with <code>${friends[1]}</code>, add one more with <code>+=</code>, and print how many there are", "৩ জন বন্ধুর নাম দিয়ে একটা অ্যারে বানাও, <code>${friends[1]}</code> দিয়ে দ্বিতীয়জনকে দেখাও, <code>+=</code> দিয়ে আরেকজন যোগ করো, তারপর মোট কতজন আছে দেখাও"),
     ],
     quiz: [
       { q: L("Which line is correct?", "কোন লাইনটা সঠিক?"), options: ["x = 5", "x=5", "$x=5"], answer: 1,

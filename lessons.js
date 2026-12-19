@@ -491,6 +491,15 @@ const LESSONS = [
         output: `Today is Saturday and I have 4 files`,
         explain: L("<code>$( command )</code> runs the command and gives back its output.", "<code>$( command )</code> কমান্ড চালিয়ে তার আউটপুট ফেরত দেয়।"),
       },
+      {
+        title: L("Useful date formats", "কাজের তারিখ ফরম্যাট"),
+        code: `date +%A    # full day name\ndate +%a    # short day name\ndate +%d    # day of month\ndate +%B    # full month name\ndate +%b    # short month name\ndate +%Y    # year\ndate +%H:%M # hour:minute (24h)\ndate +%F    # year-month-day\ndate "+%A, %d %B %Y"\necho "backup-$(date +%F).txt"`,
+        output: `Saturday\nSat\n19\nDecember\nDec\n2026\n10:30\n2026-12-19\nSaturday, 19 December 2026\nbackup-2026-12-19.txt`,
+        explain: L(
+          "<code>date +FORMAT</code> prints only the parts you ask for. Each <code>%</code> letter is one part. Mix them with your own text inside quotes, like <code>\"+%A, %d %B %Y\"</code>. <code>%F</code> is perfect for file names because it sorts in date order.",
+          "<code>date +FORMAT</code> শুধু তুমি যে অংশগুলো চাও সেগুলো দেখায়। প্রতিটি <code>%</code> অক্ষর একটা অংশ। কোটের ভেতরে নিজের লেখার সাথে মেশাতে পারো, যেমন <code>\"+%A, %d %B %Y\"</code>। ফাইলের নামে <code>%F</code> সবচেয়ে ভালো, কারণ এটা তারিখ অনুযায়ী সাজানো থাকে।"
+        ),
+      },
     ],
     tip: L("<code>name = \"Rahim\"</code> ❌ (spaces = error). <code>name=\"Rahim\"</code> ✅. This is the #1 beginner mistake!", "<code>name = \"Rahim\"</code> ❌ (স্পেস = এরর)। <code>name=\"Rahim\"</code> ✅। নতুনদের সবচেয়ে বেশি হওয়া ভুল এটাই!"),
     tasks: [

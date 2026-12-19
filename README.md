@@ -32,7 +32,7 @@ Tick a box when you finish a day (edit this file in your fork), or use the **Mar
 - [ ] **Day 4 · দিন ৪** 🔍 Read & Search Files — ফাইল পড়া ও খোঁজা (`head`, `tail`, `grep`, `find`)
 - [ ] **Day 5 · দিন ৫** 🔐 Permissions — পারমিশন (`ls -l`, `chmod`, rwx = 421)
 - [ ] **Day 6 · দিন ৬** 🚰 Redirection & Pipes — রিডাইরেকশন আর পাইপ (`>`, `>>`, `|`)
-- [ ] **Day 7 · দিন ৭** 📦 Variables & Input — ভেরিয়েবল আর ইনপুট (`name=`, `$name`, `read`)
+- [ ] **Day 7 · দিন ৭** 📦 Variables, Arrays & Input — ভেরিয়েবল, অ্যারে আর ইনপুট (`name=`, `$name`, `read`, `list=(a b c)`)
 - [ ] **Day 8 · দিন ৮** 🚦 if / else — সিদ্ধান্ত নেওয়া (`if`, `elif`, `[ ]`)
 - [ ] **Day 9 · দিন ৯** 🔁 Loops — লুপ (`for`, `while`)
 - [ ] **Day 10 · দিন ১০** 🏆 Functions & Final Project — ফাংশন আর শেষ প্রজেক্ট (a to-do app · টুডু অ্যাপ)

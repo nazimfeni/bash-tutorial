@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bash in 10 Days · ১০ দিনে ব্যাশ</title>
+  <meta name="description" content="A very easy, day-by-day Bash tutorial in English and Bangla with diagrams, examples, quizzes and progress tracking." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e293b'/><text x='14' y='68' font-size='52' font-family='monospace' fill='%2322c55e'>$_</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="#home">
+      <span class="brand-logo">$_</span>
+      <span class="brand-text"><b>Bash in 10 Days</b><small>১০ দিনে ব্যাশ শিখি</small></span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button data-setlang="en">English</button>
+      <button data-setlang="both">Both · দুটোই</button>
+      <button data-setlang="bn">বাংলা</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="progress-card">
+        <div class="ring" id="ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50" />
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="50" />
+          </svg>
+          <div class="ring-label"><b id="pctText">0%</b><small id="countText">0 / 10</small></div>
+        </div>
+        <div class="progress-meta">
+          <div class="t-en">Your progress</div>
+          <div class="t-bn">তোমার অগ্রগতি</div>
+          <button class="link-btn" id="resetBtn">
+            <span class="t-en">Reset progress</span><span class="t-bn">রিসেট করো</span>
+          </button>
+        </div>
+      </div>
+      <nav id="dayNav" class="day-nav"></nav>
+    </aside>
+
+    <main id="main" class="main"></main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

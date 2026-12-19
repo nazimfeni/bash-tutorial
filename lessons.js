@@ -776,4 +776,145 @@ const LESSONS = [
         why: L("The shebang tells the system to use bash.", "শেবাং সিস্টেমকে বলে bash দিয়ে চালাতে।") },
     ],
   },
+
+  /* ===================== DAY 11 (BONUS) ===================== */
+  {
+    id: 11, emoji: "✂️", time: "45 min", bonus: true,
+    title: L("sed — the Stream Editor", "sed — লিনাক্সের স্ট্রিম এডিটর"),
+    intro: L(
+      "<b>sed</b> is Linux's <b>Stream Editor</b>. It reads text <b>one line at a time</b>, changes it the way you tell it, and prints the result. You can find-and-replace words, print only some lines, or delete lines — all without opening the file in an editor.",
+      "<b>sed</b> হলো Linux-এর একটি <b>Stream Editor (স্ট্রিম এডিটর)</b>। এটা লেখা <b>একবারে এক লাইন</b> করে পড়ে, তুমি যেভাবে বলো সেভাবে বদলায়, তারপর ফলাফল দেখায়। এডিটরে ফাইল না খুলেই তুমি শব্দ খুঁজে বদলাতে, শুধু কিছু লাইন দেখাতে বা লাইন মুছে ফেলতে পারো।"
+    ),
+    analogy: {
+      emoji: "🤖",
+      ...L("Imagine a proof-reading robot on a conveyor belt. Each line of your letter rolls past, the robot fixes the words you told it to, and hands you a <b>corrected copy</b>. Your original letter stays untouched — unless you say <code>-i</code> (“fix the original”).",
+        "কল্পনা করো কনভেয়র বেল্টের পাশে একটা প্রুফ-রিডিং রোবট। তোমার চিঠির প্রতিটি লাইন একে একে যায়, রোবট তোমার বলা শব্দগুলো ঠিক করে আর তোমাকে একটা <b>সংশোধিত কপি</b> দেয়। আসল চিঠি যেমন ছিল তেমনই থাকে — যদি না তুমি <code>-i</code> বলো (“আসলটাই ঠিক করো”)।"),
+    },
+    setup: L(
+      "<b>Which sed?</b> Linux, WSL and Git Bash have <b>GNU sed</b> — every example here works there. macOS has an older <b>BSD sed</b>: most commands are the same, but for <code>-i</code> write <code>sed -i '' 's/a/b/' file</code>.",
+      "<b>কোন sed?</b> লিনাক্স, WSL আর Git Bash-এ আছে <b>GNU sed</b> — এখানের সব উদাহরণ সেখানে চলবে। ম্যাকে আছে পুরনো <b>BSD sed</b>: বেশিরভাগ কমান্ড একই, শুধু <code>-i</code> এর জন্য লেখো <code>sed -i '' 's/a/b/' file</code>।"
+    ),
+    diagram: `<div class="sed-anatomy">
+      <div class="part"><div class="tok" style="--c:#0f172a">sed</div><small>the tool<span class="t-bn">টুল</span></small></div>
+      <div class="part"><div class="tok q">'</div></div>
+      <div class="part"><div class="tok" style="--c:#6366f1">s</div><small>substitute<span class="t-bn">বদলাও</span></small></div>
+      <div class="part"><div class="tok sep">/</div></div>
+      <div class="part"><div class="tok" style="--c:#dc2626">cat</div><small>find this<span class="t-bn">এটা খোঁজো</span></small></div>
+      <div class="part"><div class="tok sep">/</div></div>
+      <div class="part"><div class="tok" style="--c:#16a34a">dog</div><small>put this<span class="t-bn">এটা বসাও</span></small></div>
+      <div class="part"><div class="tok sep">/</div></div>
+      <div class="part"><div class="tok" style="--c:#f59e0b">g</div><small>every match<span class="t-bn">সবগুলো</span></small></div>
+      <div class="part"><div class="tok q">'</div></div>
+      <div class="part"><div class="tok" style="--c:#0ea5e9">pets.txt</div><small>input file<span class="t-bn">ইনপুট ফাইল</span></small></div>
+    </div>
+    <div class="sed-stream">
+      <div class="sed-col"><div class="sed-head">📄 pets.txt</div>
+        <div class="ln" style="--d:0s">my cat is cute</div>
+        <div class="ln" style="--d:.4s">a cat and a cat</div>
+        <div class="ln" style="--d:.8s">I love fish</div></div>
+      <div class="sed-machine"><div class="gear">⚙️</div><b>sed</b><code>s/cat/dog/g</code><small>line by line<span class="t-bn">লাইন ধরে ধরে</span></small></div>
+      <div class="sed-col"><div class="sed-head">🖥️ output</div>
+        <div class="ln out" style="--d:1.2s">my <del>cat</del><ins>dog</ins> is cute</div>
+        <div class="ln out" style="--d:1.6s">a <del>cat</del><ins>dog</ins> and a <del>cat</del><ins>dog</ins></div>
+        <div class="ln out" style="--d:2s">I love fish</div></div>
+    </div>`,
+    caption: L("Lines stream in, sed edits each one, and the changed copy streams out. pets.txt itself is not changed.", "লাইনগুলো ঢোকে, sed প্রতিটা বদলায়, বদলানো কপি বেরিয়ে আসে। pets.txt নিজে বদলায় না।"),
+    commands: [
+      ["sed 's/old/new/' file", "Replace the first match on each line", "প্রতি লাইনের প্রথম মিল বদলাও"],
+      ["sed 's/old/new/g' file", "Replace every match (g = global)", "সব মিল বদলাও (g = গ্লোবাল)"],
+      ["sed 's/old/new/I' file", "Replace, ignoring UPPER/lower case", "বড়/ছোট হাতের অক্ষর না দেখে বদলাও"],
+      ["sed -n '2p' file", "Print only line 2", "শুধু ২ নম্বর লাইন দেখাও"],
+      ["sed -n '2,4p' file", "Print lines 2 to 4", "২ থেকে ৪ নম্বর লাইন দেখাও"],
+      ["sed -n '/word/p' file", "Print lines that contain a word", "যে লাইনে শব্দটা আছে সেটা দেখাও"],
+      ["sed '3d' file", "Delete line 3 (from the output)", "৩ নম্বর লাইন বাদ দাও (আউটপুট থেকে)"],
+      ["sed '/^$/d' file", "Delete empty lines", "খালি লাইন বাদ দাও"],
+      ["sed -e '...' -e '...'", "Do several edits in one go", "একবারে কয়েকটা এডিট করো"],
+      ["sed -i.bak 's/a/b/' file", "Change the real file (keep a backup)", "আসল ফাইল বদলাও (ব্যাকআপ রেখে)"],
+    ],
+    examples: [
+      {
+        title: L("Your first replace: one vs all", "প্রথম রিপ্লেস: একটা বনাম সবগুলো"),
+        code: `echo "cat and cat and cat" | sed 's/cat/dog/'\necho "cat and cat and cat" | sed 's/cat/dog/g'`,
+        output: `dog and cat and cat\ndog and dog and dog`,
+        explain: L(
+          "Without <code>g</code>, sed changes only the <b>first</b> match on each line. Add <code>g</code> (global) to change <b>all</b> of them.",
+          "<code>g</code> ছাড়া sed প্রতি লাইনের শুধু <b>প্রথম</b> মিলটা বদলায়। <b>সবগুলো</b> বদলাতে <code>g</code> (গ্লোবাল) যোগ করো।"
+        ),
+      },
+      {
+        title: L("Make a practice file", "অনুশীলনের ফাইল বানাও"),
+        code: `printf "apple 50\\nmango 120\\n# sale ends Friday\\napple juice 80\\n\\nbanana 30\\n" > shop.txt\ncat -n shop.txt`,
+        output: `     1\tapple 50\n     2\tmango 120\n     3\t# sale ends Friday\n     4\tapple juice 80\n     5\t\n     6\tbanana 30`,
+        explain: L(
+          "A small price list to play with. <code>cat -n</code> shows line numbers, which helps for the next examples. Notice line 3 is a comment and line 5 is empty.",
+          "খেলার জন্য একটা ছোট দামের তালিকা। <code>cat -n</code> লাইন নম্বর দেখায়, পরের উদাহরণগুলোতে কাজে লাগবে। খেয়াল করো, ৩ নম্বর লাইন একটা কমেন্ট আর ৫ নম্বর লাইন খালি।"
+        ),
+      },
+      {
+        title: L("Print only the lines you want", "শুধু দরকারি লাইন দেখাও"),
+        code: `sed -n '2p' shop.txt\nsed -n '1,3p' shop.txt\nsed -n '/apple/p' shop.txt`,
+        output: `mango 120\napple 50\nmango 120\n# sale ends Friday\napple 50\napple juice 80`,
+        explain: L(
+          "<code>-n</code> means “stay quiet”, and <code>p</code> means “print this one”. Together they show only what you pick: a line number, a range like <code>1,3</code>, or every line matching <code>/apple/</code> (just like <code>grep</code>).",
+          "<code>-n</code> মানে “চুপ থাকো”, আর <code>p</code> মানে “এটা দেখাও”। একসাথে এরা শুধু তোমার বাছাই করাটা দেখায়: একটা লাইন নম্বর, <code>1,3</code> এর মতো রেঞ্জ, অথবা <code>/apple/</code> মেলে এমন সব লাইন (ঠিক <code>grep</code> এর মতো)।"
+        ),
+      },
+      {
+        title: L("Delete comments and empty lines", "কমেন্ট আর খালি লাইন মুছে ফেলো"),
+        code: `sed -e '/^#/d' -e '/^$/d' shop.txt`,
+        output: `apple 50\nmango 120\napple juice 80\nbanana 30`,
+        explain: L(
+          "<code>d</code> deletes a line. <code>^#</code> means “starts with #”, and <code>^$</code> means “starts and ends straight away” — an empty line. Each <code>-e</code> adds one more edit.",
+          "<code>d</code> লাইন মুছে ফেলে। <code>^#</code> মানে “# দিয়ে শুরু”, আর <code>^$</code> মানে “শুরু হয়েই শেষ” — অর্থাৎ খালি লাইন। প্রতিটি <code>-e</code> একটা করে এডিট যোগ করে।"
+        ),
+      },
+      {
+        title: L("Replace only on one line", "শুধু একটা লাইনে বদলাও"),
+        code: `sed '3s/Friday/Sunday/' shop.txt`,
+        output: `apple 50\nmango 120\n# sale ends Sunday\napple juice 80\n\nbanana 30`,
+        explain: L(
+          "Put a line number (or <code>/pattern/</code>) in front of <code>s</code> and sed only edits matching lines. Here only line 3 changes.",
+          "<code>s</code> এর সামনে একটা লাইন নম্বর (বা <code>/pattern/</code>) দিলে sed শুধু সেই লাইনগুলো বদলায়। এখানে শুধু ৩ নম্বর লাইন বদলেছে।"
+        ),
+      },
+      {
+        title: L("Change the real file with -i", "-i দিয়ে আসল ফাইল বদলাও"),
+        code: `sed -i.bak 's/mango/MANGO/' shop.txt\nhead -2 shop.txt\nls shop.txt*`,
+        output: `apple 50\nMANGO 120\nshop.txt\nshop.txt.bak`,
+        explain: L(
+          "Until now sed only <b>printed</b> a changed copy. <code>-i</code> edits the file <b>itself</b>. <code>-i.bak</code> also saves the old version as <code>shop.txt.bak</code> — a safety net if you make a mistake.",
+          "এতক্ষণ sed শুধু বদলানো কপি <b>দেখাচ্ছিল</b>। <code>-i</code> ফাইলটাকেই <b>সত্যি সত্যি</b> বদলায়। <code>-i.bak</code> পুরনো ভার্সনটা <code>shop.txt.bak</code> নামে রেখেও দেয় — ভুল হলে বাঁচার উপায়।"
+        ),
+      },
+      {
+        title: L("Handy tricks: other separators and &", "কাজের কৌশল: অন্য সেপারেটর আর &"),
+        code: `echo "/home/rahim/docs" | sed 's|/home/rahim|~|'\necho "price 50" | sed 's/[0-9][0-9]*/৳&/'\ndate +%F | sed 's|-|/|g'`,
+        output: `~/docs\nprice ৳50\n2026/12/19`,
+        explain: L(
+          "When the text has slashes (like folder paths), use another separator such as <code>|</code>. In the replacement, <code>&amp;</code> means “whatever was found” — here it puts ৳ in front of the number. The last line reuses <code>date</code> from Day 7.",
+          "লেখায় স্ল্যাশ থাকলে (যেমন ফোল্ডারের পাথ) <code>|</code> এর মতো অন্য সেপারেটর ব্যবহার করো। রিপ্লেসমেন্টে <code>&amp;</code> মানে “যেটা পাওয়া গেছে” — এখানে সংখ্যার সামনে ৳ বসিয়েছে। শেষ লাইনে দিন ৭-এর <code>date</code> আবার কাজে লাগানো হয়েছে।"
+        ),
+      },
+    ],
+    tip: L(
+      "<b>Test first, then save.</b> Run your sed command <b>without</b> <code>-i</code> and check the output. Only when it looks right, add <code>-i.bak</code>. A wrong <code>-i</code> changes your file at once — there's no undo!",
+      "<b>আগে পরীক্ষা, পরে সেভ।</b> sed কমান্ডটা আগে <code>-i</code> <b>ছাড়া</b> চালিয়ে আউটপুট দেখো। ঠিক মনে হলে তবেই <code>-i.bak</code> যোগ করো। ভুল <code>-i</code> সাথে সাথে ফাইল বদলে দেয় — কোনো আনডু নেই!"
+    ),
+    tasks: [
+      L("Use <code>echo</code> and <code>sed</code> to turn “I like tea, tea is good” into “I like coffee, coffee is good”", "<code>echo</code> আর <code>sed</code> দিয়ে “I like tea, tea is good” কে “I like coffee, coffee is good” বানাও"),
+      L("Print only lines 2 to 4 of <code>shop.txt</code>", "<code>shop.txt</code> এর শুধু ২ থেকে ৪ নম্বর লাইন দেখাও"),
+      L("Remove comment and empty lines from <code>shop.txt</code> and save the result into <code>clean.txt</code> with <code>&gt;</code>", "<code>shop.txt</code> থেকে কমেন্ট আর খালি লাইন বাদ দিয়ে ফলাফল <code>&gt;</code> দিয়ে <code>clean.txt</code> এ সেভ করো"),
+      L("With <code>-i.bak</code>, change “banana” to “kola” in <code>shop.txt</code>, then check the backup file exists", "<code>-i.bak</code> দিয়ে <code>shop.txt</code> এ “banana” কে “kola” বানাও, তারপর ব্যাকআপ ফাইল আছে কিনা দেখো"),
+    ],
+    quiz: [
+      { q: L("What does the g in s/cat/dog/g do?", "s/cat/dog/g তে g কী করে?"),
+        options: [L("Changes only the first cat", "শুধু প্রথম cat বদলায়"), L("Changes every cat on the line", "লাইনের সব cat বদলায়"), L("Goes to the next file", "পরের ফাইলে যায়")], answer: 1,
+        why: L("g means global: every match on the line, not just the first.", "g মানে গ্লোবাল: শুধু প্রথমটা নয়, লাইনের সব মিল।") },
+      { q: L("Which command deletes empty lines?", "কোন কমান্ড খালি লাইন মুছে ফেলে?"), options: ["sed 's/^$//'", "sed -n '$p'", "sed '/^$/d'"], answer: 2,
+        why: L("/^$/ matches an empty line, and d deletes it.", "/^$/ খালি লাইন মেলায়, আর d সেটা মুছে ফেলে।") },
+      { q: L("You run sed 's/a/b/' notes.txt without -i. What happens to notes.txt?", "-i ছাড়া sed 's/a/b/' notes.txt চালালে notes.txt এর কী হয়?"),
+        options: [L("Nothing — sed only prints a changed copy", "কিছুই না — sed শুধু বদলানো কপি দেখায়"), L("It is changed", "এটা বদলে যায়"), L("It is deleted", "এটা মুছে যায়")], answer: 0,
+        why: L("Without -i, sed never touches the file. Use -i (or > newfile) to save.", "-i ছাড়া sed ফাইলে হাত দেয় না। সেভ করতে -i (বা > newfile) ব্যবহার করো।") },
+    ],
+  },
 ];

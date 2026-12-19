@@ -79,10 +79,10 @@ function renderNav() {
     `<a href="#home" class="${current === null ? "active" : ""}"><span class="num">🏠</span><span class="lbl"><b class="t-en">Start here</b><b class="t-bn">শুরু এখানে</b></span></a>` +
     LESSONS.map((l) => {
       const done = state.done[l.id];
-      return `<a href="#day-${l.id}" class="${done ? "done" : ""} ${current === l.id ? "active" : ""}">
+      return `<a href="#day-${l.id}" class="${done ? "done" : ""} ${current === l.id ? "active" : ""} ${l.bonus ? "bonus" : ""}">
         <span class="num">${done ? "✓" : l.id}</span>
         <span class="lbl"><span>${l.emoji} <span class="t-en">${l.title.en}</span><span class="t-bn">${l.title.bn}</span></span>
-        <small><span class="t-en">Day ${l.id}</span><span class="t-bn">দিন ${bnDigits(l.id)}</span> · ${l.time}</small></span>
+        <small>${l.bonus ? "⭐ " : ""}<span class="t-en">${l.bonus ? "Bonus · " : ""}Day ${l.id}</span><span class="t-bn">${l.bonus ? "বোনাস · " : ""}দিন ${bnDigits(l.id)}</span> · ${l.time}</small></span>
       </a>`;
     }).join("");
 }
@@ -155,10 +155,10 @@ function renderHome() {
       <div><b>🏁 ${bi(L("Complete", "শেষ করো"))}</b>${bi(L("Mark the day done — progress is saved", "দিনটা শেষ চিহ্নিত করো — অগ্রগতি সেভ থাকে"))}</div>
     </div>
     <div class="grid-days">
-      ${LESSONS.map((l) => `<a class="day-card" href="#day-${l.id}">
+      ${LESSONS.map((l) => `<a class="day-card ${l.bonus ? "bonus" : ""}" href="#day-${l.id}">
         ${state.done[l.id] ? `<span class="badge">✓ ${bi(L("Done", "শেষ"))}</span>` : ""}
         <div class="emoji">${l.emoji}</div>
-        <div class="dlabel">${bi(L("Day " + l.id, "দিন " + bnDigits(l.id)))}</div>
+        <div class="dlabel">${l.bonus ? "⭐ " : ""}${bi(l.bonus ? L("Bonus · Day " + l.id, "বোনাস · দিন " + bnDigits(l.id)) : L("Day " + l.id, "দিন " + bnDigits(l.id)))}</div>
         <h3>${bi(l.title.en ? { en: l.title.en, bn: l.title.bn } : l.title)}</h3>
         <small style="color:var(--muted)">⏱ ${l.time}</small>
       </a>`).join("")}
@@ -176,7 +176,9 @@ function renderDay(id) {
     <div class="lesson-head">
       <div class="big-emoji">${l.emoji}</div>
       <div>
-        <div class="dlabel">${bi(L("Day " + l.id + " of 10", "দিন " + bnDigits(l.id) + " / ১০"))}</div>
+        <div class="dlabel">${l.bonus ? "⭐ " : ""}${bi(l.bonus
+          ? L("Bonus day · Day " + l.id, "বোনাস দিন · দিন " + bnDigits(l.id))
+          : L("Day " + l.id + " of 10", "দিন " + bnDigits(l.id) + " / ১০"))}</div>
         <h1 class="t-en">${l.title.en}</h1>
         <h2 class="t-bn">${l.title.bn}</h2>
       </div>
@@ -266,7 +268,7 @@ function renderDay(id) {
       state.done[l.id] = new Date().toISOString().slice(0, 10);
       const all = Object.keys(state.done).length === LESSONS.length;
       confetti();
-      toast(all ? "🏆 All 10 days complete! সব দিন শেষ!" : `🎉 Day ${l.id} complete! দিন ${bnDigits(l.id)} শেষ!`);
+      toast(all ? "🏆 All lessons complete! সব পাঠ শেষ!" : `🎉 Day ${l.id} complete! দিন ${bnDigits(l.id)} শেষ!`);
     }
     saveState();
     renderDay(l.id);

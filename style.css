@@ -160,6 +160,7 @@ body.lang-both p.t-bn, body.lang-both div.t-bn.para { border-left: 3px solid var
 .section > h3 .ico { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-size: 17px; background: var(--accent-soft); }
 .section p { margin: 6px 0 10px; }
 
+.expect { border-left: 4px solid #f59e0b; }
 .analogy { display: flex; gap: 14px; background: var(--warn-soft); border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
 .analogy .ae { font-size: 28px; }
 

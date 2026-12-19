@@ -133,6 +133,17 @@ function renderHome() {
         : n ? L(`Continue: Day ${next.id}`, `চালিয়ে যাও: দিন ${bnDigits(next.id)}`) : L("Start Day 1", "দিন ১ শুরু করো"))}</a>
       <div class="hero-term"><span class="p">$</span> echo "Ami Bash shikhchi!"<br>Ami Bash shikhchi!<br><span class="p">$</span> <span class="cursor"></span></div>
     </section>
+    <div class="section expect">
+      <h3><span class="ico">🎯</span>${bi(L("What to expect from 10 days", "১০ দিনে কী আশা করবে"))}</h3>
+      ${bi(L(
+        "With about 1–2 hours a day, 10 days is enough to become <b>comfortable and useful</b> with Bash: moving around the terminal, working with files, using pipes and everyday tools like <code>grep</code> and <code>find</code>, and writing small scripts that automate real tasks. It is <b>not</b> enough to master Bash — tricky quoting, robust error handling, deeper <code>sed</code>/<code>awk</code> and processes come with weeks of real use.",
+        "প্রতিদিন ১–২ ঘণ্টা দিলে ১০ দিনে তুমি ব্যাশে <b>স্বচ্ছন্দ আর কাজের উপযোগী</b> হয়ে উঠবে: টার্মিনালে ঘোরাফেরা, ফাইল নিয়ে কাজ, পাইপ আর <code>grep</code>, <code>find</code>-এর মতো রোজকার টুল ব্যবহার, আর আসল কাজ অটোমেট করার ছোট স্ক্রিপ্ট লেখা। তবে ব্যাশে <b>দক্ষ</b> হতে এটা যথেষ্ট নয় — জটিল কোটিং, ঠিকঠাক এরর হ্যান্ডলিং, গভীর <code>sed</code>/<code>awk</code> আর প্রসেস শিখতে কয়েক সপ্তাহের বাস্তব ব্যবহার লাগে।"
+      ), "p")}
+      ${bi(L(
+        "<b>Get the most out of it:</b> type every example yourself, practise a little every day, check your scripts with <a href=\"https://www.shellcheck.net\" target=\"_blank\" rel=\"noopener\">ShellCheck</a>, and after Day 10 automate one real annoyance from your own work.",
+        "<b>সবচেয়ে বেশি শিখতে:</b> প্রতিটি উদাহরণ নিজে টাইপ করো, প্রতিদিন একটু অনুশীলন করো, তোমার স্ক্রিপ্ট <a href=\"https://www.shellcheck.net\" target=\"_blank\" rel=\"noopener\">ShellCheck</a> দিয়ে যাচাই করো, আর ১০ম দিনের পর নিজের কাজের একটা বিরক্তিকর কাজ অটোমেট করো।"
+      ), "p")}
+    </div>
     ${finished ? `<div class="section" style="text-align:center;background:linear-gradient(135deg,#fef9c3,#dcfce7)">
       <div style="font-size:54px">🏆</div>
       <h2 style="margin:4px 0">${bi(L("Course complete! You are a Bash beginner no more.", "কোর্স শেষ! তুমি আর নতুন নও, এখন তুমি ব্যাশ জানো।"))}</h2>
